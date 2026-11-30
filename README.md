@@ -12,11 +12,12 @@ Practice management software for Australian dental practices, run as one shared 
 
 ## How it fits together
 
-```
-Browser ──> Vite :5173 ──/api──> Go API :8080 ──> Postgres :5433
-            (dev server)          middleware → handler → service → db
-                                  Mailpit :8025 catches outgoing email
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/architecture-dark.svg">
+  <img alt="Architecture: the browser talks to the Vite dev server, which proxies /api to the Go API. Inside the API a middleware chain feeds a generated router, then handlers and services, which run every query through a tenant-tagged transaction in Postgres so row-level security applies. Services send email to Mailpit." src="docs/diagrams/architecture.svg">
+</picture>
+
+More diagrams (request path, code generation): [docs/diagrams.md](docs/diagrams.md).
 
 | Part | Where | Built with |
 |---|---|---|

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>task gen: one contract, three generated layers</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #F7F5F2;
+      --color-ink:     #2C2C2A;
+      --color-muted:   #5C5650;
+      --color-accent:  #A8482D;
+      --font-sans:     'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-serif:    'Instrument Serif', Georgia, serif;
+      --font-mono:     'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data flow · dental-saas</p>
+    <h1>task gen: one contract, three generated layers</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 1280 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="codegen-title codegen-desc">
+<title id="codegen-title">task gen: one contract, three generated layers</title>
+<desc id="codegen-desc">Code generation flow. The OpenAPI file feeds oapi-codegen for the Go server code, is copied into the API package to be served at runtime, and feeds openapi-typescript for the web client types. SQL migrations and queries feed sqlc, which writes the typed store package.</desc>
+<defs><marker id="codegen-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5C5650"/></marker><marker id="codegen-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A8482D"/></marker><marker id="codegen-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3B4F5E"/></marker></defs>
+<rect width="100%" height="100%" fill="#F7F5F2"/>
+<rect x="40" y="100" width="232" height="84" rx="6" fill="#F7F5F2"/>
+<rect x="40" y="100" width="232" height="84" rx="6" fill="rgba(168,72,45,0.08)" stroke="#A8482D" stroke-width="1"/>
+<rect x="48" y="108" width="42" height="12" rx="2" fill="transparent" stroke="rgba(168,72,45,0.5)" stroke-width="0.8"/>
+<text x="69.0" y="117" fill="#A8482D" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">SOURCE</text>
+<text x="156.0" y="140" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">api/openapi.yaml</text>
+<text x="156.0" y="156" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">the API contract</text>
+<rect x="40" y="300" width="232" height="84" rx="6" fill="#F7F5F2"/>
+<rect x="40" y="300" width="232" height="84" rx="6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<rect x="48" y="308" width="42" height="12" rx="2" fill="transparent" stroke="rgba(44,44,42,0.4)" stroke-width="0.8"/>
+<text x="69.0" y="317" fill="#2C2C2A" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">SOURCE</text>
+<text x="156.0" y="340" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">migrations + queries</text>
+<text x="156.0" y="356" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">backend/migrations, backend/queries</text>
+<rect x="780" y="40" width="460" height="84" rx="6" fill="#F7F5F2"/>
+<rect x="780" y="40" width="460" height="84" rx="6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<rect x="788" y="48" width="24" height="12" rx="2" fill="transparent" stroke="rgba(44,44,42,0.4)" stroke-width="0.8"/>
+<text x="800.0" y="57" fill="#2C2C2A" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">GO</text>
+<text x="1010.0" y="80" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">backend/internal/api/gen</text>
+<text x="1010.0" y="96" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">api.gen.go: models, router, strict handlers</text>
+<rect x="780" y="148" width="460" height="84" rx="6" fill="#F7F5F2"/>
+<rect x="780" y="148" width="460" height="84" rx="6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<rect x="788" y="156" width="24" height="12" rx="2" fill="transparent" stroke="rgba(44,44,42,0.4)" stroke-width="0.8"/>
+<text x="800.0" y="165" fill="#2C2C2A" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">GO</text>
+<text x="1010.0" y="188" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">backend/internal/api/openapi.yaml</text>
+<text x="1010.0" y="204" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">embedded copy, served at /api/v1/openapi.yaml</text>
+<rect x="780" y="256" width="460" height="84" rx="6" fill="#F7F5F2"/>
+<rect x="780" y="256" width="460" height="84" rx="6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<rect x="788" y="264" width="24" height="12" rx="2" fill="transparent" stroke="rgba(44,44,42,0.4)" stroke-width="0.8"/>
+<text x="800.0" y="273" fill="#2C2C2A" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">TS</text>
+<text x="1010.0" y="296" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">frontend/src/api/schema.gen.ts</text>
+<text x="1010.0" y="312" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">typed client paths and schemas</text>
+<rect x="780" y="364" width="460" height="84" rx="6" fill="#F7F5F2"/>
+<rect x="780" y="364" width="460" height="84" rx="6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<rect x="788" y="372" width="24" height="12" rx="2" fill="transparent" stroke="rgba(44,44,42,0.4)" stroke-width="0.8"/>
+<text x="800.0" y="381" fill="#2C2C2A" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">GO</text>
+<text x="1010.0" y="404" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">backend/internal/store</text>
+<text x="1010.0" y="420" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">typed Go over plain SQL (pgx)</text>
+<path d="M 272,128 H 420 Q 428,128 428,120 V 90 Q 428,82 436,82 H 780" fill="none" stroke="#5C5650" stroke-width="1.2" marker-end="url(#codegen-arrow)"/>
+<path d="M 272,140 H 420 Q 428,140 428,148 V 182 Q 428,190 436,190 H 780" fill="none" stroke="#5C5650" stroke-width="1.2" marker-end="url(#codegen-arrow)"/>
+<path d="M 272,156 H 400 Q 408,156 408,164 V 290 Q 408,298 416,298 H 780" fill="none" stroke="#5C5650" stroke-width="1.2" marker-end="url(#codegen-arrow)"/>
+<path d="M 272,342 H 420 Q 428,342 428,350 V 398 Q 428,406 436,406 H 780" fill="none" stroke="#5C5650" stroke-width="1.2" marker-end="url(#codegen-arrow)"/>
+<rect x="523.5" y="65" width="73" height="12" rx="2" fill="#F7F5F2"/>
+<text x="560" y="74" fill="#5C5650" font-size="8" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">oapi-codegen</text>
+<rect x="511.0" y="173" width="98" height="12" rx="2" fill="#F7F5F2"/>
+<text x="560" y="182" fill="#5C5650" font-size="8" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">cp (task gen:api)</text>
+<rect x="508.5" y="281" width="103" height="12" rx="2" fill="#F7F5F2"/>
+<text x="560" y="290" fill="#5C5650" font-size="8" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">openapi-typescript</text>
+<rect x="513.5" y="389" width="93" height="12" rx="2" fill="#F7F5F2"/>
+<text x="560" y="398" fill="#5C5650" font-size="8" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">sqlc (in Docker)</text>
+<line x1="40" y1="490" x2="1240" y2="490" stroke="rgba(44,44,42,0.1)" stroke-width="0.8"/>
+<text x="40" y="506" fill="#5C5650" font-size="8" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
+<rect x="40" y="522" width="14" height="10" rx="2" fill="rgba(168,72,45,0.08)" stroke="#A8482D" stroke-width="1"/>
+<text x="60" y="531" fill="#5C5650" font-size="8.5" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Edit this first</text>
+<rect x="178" y="522" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<text x="198" y="531" fill="#5C5650" font-size="8.5" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Source or generated file</text>
+<line x1="358" y1="527" x2="386" y2="527" stroke="#5C5650" stroke-width="1.2" marker-end="url(#codegen-arrow)"/>
+<text x="394" y="531" fill="#5C5650" font-size="8.5" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">task gen step</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>
