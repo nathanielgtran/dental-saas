@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc" id="architecture-root">
+<title id="architecture-title">Dental SaaS: from browser to row-level security</title>
+<desc id="architecture-desc">Architecture of the local stack. The browser talks only to the Vite dev server, which proxies /api to the Go API on port 8080. Inside the API a middleware chain feeds a generated router that authenticates the session, then handlers and services. Services open every database transaction through the pool, which tags it with the practice and user so Postgres row-level security applies. Services send invitation and reset email to Mailpit over SMTP.</desc>
+<defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #architecture-root { --color-paper:   #F7F5F2;
+      --color-ink:     #2C2C2A;
+      --color-muted:   #5C5650;
+      --color-accent:  #A8482D;
+      --font-sans:     'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-serif:    'Instrument Serif', Georgia, serif;
+      --font-mono:     'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
+      #architecture-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #architecture-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#architecture-root .diagram-container { overflow-x: visible; }
+}</style><marker id="architecture-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5C5650"/></marker><marker id="architecture-architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#A8482D"/></marker><marker id="architecture-architecture-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3B4F5E"/></marker></defs>
+<rect width="100%" height="100%" fill="#F7F5F2"/>
+<rect x="384" y="40" width="600" height="232" rx="8" fill="#2c2c2a" stroke="#2c2c2a" stroke-width="0.8" stroke-dasharray="4,4" fill-opacity="0.02" stroke-opacity="0.22"/>
+<rect x="400" y="44" width="176" height="12" fill="#F7F5F2"/>
+<text x="488.0" y="53" fill="#6E6963" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.14em">GO API  ·  dentalctl serve  ·  :8080</text>
+<rect x="40" y="96" width="136" height="84" rx="6" fill="#F7F5F2"/>
+<rect x="40" y="96" width="136" height="84" rx="6" fill="#2c2c2a" stroke="#2c2c2a" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.3"/>
+<rect x="48" y="104" width="42" height="12" rx="2" fill="none" stroke="#2c2c2a" stroke-width="0.8" stroke-opacity="0.22"/>
+<text x="69.0" y="113" fill="#6E6963" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">CLIENT</text>
+<text x="108.0" y="136" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">Browser</text>
+<text x="108.0" y="152" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">React app</text>
+<rect x="204" y="96" width="152" height="84" rx="6" fill="#F7F5F2"/>
+<rect x="204" y="96" width="152" height="84" rx="6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<rect x="212" y="104" width="59" height="12" rx="2" fill="none" stroke="#2c2c2a" stroke-width="0.8" stroke-opacity="0.4"/>
+<text x="241.5" y="113" fill="#2C2C2A" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">DEV SERVER</text>
+<text x="280.0" y="136" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">Vite :5173</text>
+<text x="280.0" y="152" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">proxies /api</text>
+<rect x="408" y="96" width="168" height="120" rx="6" fill="#F7F5F2"/>
+<rect x="408" y="96" width="168" height="120" rx="6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<rect x="416" y="104" width="59" height="12" rx="2" fill="none" stroke="#2c2c2a" stroke-width="0.8" stroke-opacity="0.4"/>
+<text x="445.5" y="113" fill="#2C2C2A" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">MIDDLEWARE</text>
+<text x="492.0" y="136" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">Request chain</text>
+<text x="492.0" y="152" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">RequestMeta, AccessLog</text>
+<text x="492.0" y="165" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">Recover, SameOrigin</text>
+<rect x="596" y="96" width="168" height="120" rx="6" fill="#F7F5F2"/>
+<rect x="596" y="96" width="168" height="120" rx="6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<rect x="604" y="104" width="42" height="12" rx="2" fill="none" stroke="#2c2c2a" stroke-width="0.8" stroke-opacity="0.4"/>
+<text x="625.0" y="113" fill="#2C2C2A" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">ROUTER</text>
+<text x="680.0" y="136" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">Generated router</text>
+<text x="680.0" y="152" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">from api/openapi.yaml</text>
+<text x="680.0" y="165" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">authenticate: cookie</text>
+<text x="680.0" y="178" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">to Principal</text>
+<rect x="784" y="96" width="180" height="120" rx="6" fill="#F7F5F2"/>
+<rect x="784" y="96" width="180" height="120" rx="6" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<rect x="792" y="104" width="50" height="12" rx="2" fill="none" stroke="#2c2c2a" stroke-width="0.8" stroke-opacity="0.4"/>
+<text x="817.0" y="113" fill="#2C2C2A" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">SERVICES</text>
+<text x="874.0" y="136" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">Handlers + services</text>
+<text x="874.0" y="152" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">tenancy, identity,</text>
+<text x="874.0" y="165" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">access, auditlog</text>
+<text x="874.0" y="178" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">access.Require, then tx</text>
+<rect x="1032" y="96" width="208" height="120" rx="6" fill="#F7F5F2"/>
+<rect x="1032" y="96" width="208" height="120" rx="6" fill="#a8482d" stroke="#A8482D" stroke-width="1" fill-opacity="0.08"/>
+<rect x="1040" y="104" width="63" height="12" rx="2" fill="none" stroke="#a8482d" stroke-width="0.8" stroke-opacity="0.5"/>
+<text x="1071.5" y="113" fill="#A8482D" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">POSTGRES 17</text>
+<text x="1136.0" y="136" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">Postgres :5433</text>
+<text x="1136.0" y="152" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">row-level security</text>
+<text x="1136.0" y="165" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">dental_app: runtime</text>
+<text x="1136.0" y="178" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">dental_owner: migrations</text>
+<rect x="784" y="316" width="180" height="84" rx="6" fill="#F7F5F2"/>
+<rect x="784" y="316" width="180" height="84" rx="6" fill="#2c2c2a" stroke="#2c2c2a" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.3"/>
+<rect x="792" y="324" width="50" height="12" rx="2" fill="none" stroke="#2c2c2a" stroke-width="0.8" stroke-opacity="0.22"/>
+<text x="817.0" y="333" fill="#6E6963" font-size="7" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">DEV MAIL</text>
+<text x="874.0" y="356" fill="#2C2C2A" font-size="12" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle" font-weight="600">Mailpit</text>
+<text x="874.0" y="372" fill="#6E6963" font-size="9" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle">SMTP :1025, inbox :8025</text>
+<path d="M 176,138 H 204" fill="none" stroke="#3B4F5E" stroke-width="1.2" marker-end="url(#architecture-architecture-arrow-link)"/>
+<path d="M 356,138 H 408" fill="none" stroke="#3B4F5E" stroke-width="1.2" marker-end="url(#architecture-architecture-arrow-link)"/>
+<path d="M 576,156 H 596" fill="none" stroke="#5C5650" stroke-width="1.2" marker-end="url(#architecture-architecture-arrow)"/>
+<path d="M 764,156 H 784" fill="none" stroke="#5C5650" stroke-width="1.2" marker-end="url(#architecture-architecture-arrow)"/>
+<path d="M 964,156 H 1032" fill="none" stroke="#A8482D" stroke-width="1.2" marker-end="url(#architecture-architecture-arrow-accent)"/>
+<path d="M 874,216 V 316" fill="none" stroke="#3B4F5E" stroke-width="1.2" marker-end="url(#architecture-architecture-arrow-link)"/>
+<rect x="986.5" y="137" width="23" height="12" rx="2" fill="#F7F5F2"/>
+<text x="998" y="146" fill="#A8482D" font-size="8" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">TX</text>
+<rect x="857.5" y="263" width="33" height="12" rx="2" fill="#F7F5F2"/>
+<text x="874" y="272" fill="#3B4F5E" font-size="8" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="middle" letter-spacing="0.08em">SMTP</text>
+<line x1="40" y1="440" x2="1240" y2="440" stroke="#2c2c2a" stroke-width="0.8" stroke-opacity="0.1"/>
+<text x="40" y="456" fill="#5C5650" font-size="8" font-family="'Space Mono', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace" text-anchor="start" letter-spacing="0.18em">LEGEND</text>
+<rect x="40" y="472" width="14" height="10" rx="2" fill="#a8482d" stroke="#A8482D" stroke-width="1" fill-opacity="0.08"/>
+<text x="60" y="481" fill="#5C5650" font-size="8.5" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Isolation boundary</text>
+<rect x="192" y="472" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#2C2C2A" stroke-width="1"/>
+<text x="212" y="481" fill="#5C5650" font-size="8.5" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Our code</text>
+<rect x="297" y="472" width="14" height="10" rx="2" fill="#2c2c2a" stroke="#2c2c2a" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.3"/>
+<text x="317" y="481" fill="#5C5650" font-size="8.5" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">External / dev tool</text>
+<line x1="453" y1="477" x2="481" y2="477" stroke="#3B4F5E" stroke-width="1.2" marker-end="url(#architecture-architecture-arrow-link)"/>
+<text x="489" y="481" fill="#5C5650" font-size="8.5" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Crosses a boundary</text>
+<line x1="621" y1="477" x2="649" y2="477" stroke="#5C5650" stroke-width="1.2" marker-end="url(#architecture-architecture-arrow)"/>
+<text x="657" y="481" fill="#5C5650" font-size="8.5" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">In-process call</text>
+</svg>
