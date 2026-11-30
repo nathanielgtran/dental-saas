@@ -1,7 +1,8 @@
 # web-app Specification
 
 ## Purpose
-TBD - created by archiving change docs-diagrams-openspec-refresh. Update Purpose after archive.
+The React web app: session handling, routing, permission-gated navigation, organisation and location switching, and the account screens.
+
 ## Requirements
 ### Requirement: Signed-in screens need a session
 The web app SHALL load the current session before rendering any signed-in screen. When the API answers 401, the app SHALL redirect to the sign-in screen and remember the original location so the user returns there after signing in. A 401 on a public screen (sign-in, forgot password, reset password, invitation) SHALL NOT trigger the redirect.

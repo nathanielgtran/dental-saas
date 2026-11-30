@@ -1,7 +1,8 @@
 # operator-cli Specification
 
 ## Purpose
-TBD - created by archiving change docs-diagrams-openspec-refresh. Update Purpose after archive.
+The `dentalctl` command-line program: running the API, migrations, demo seed data, and creating organisations.
+
 ## Requirements
 ### Requirement: Single operator binary
 The system SHALL provide one backend program, `dentalctl`, with the subcommands `serve`, `migrate`, `seed` and `org create`. Running it with no arguments, `help`, `-h` or `--help` SHALL print usage and exit successfully. Configuration SHALL come from environment variables, with local-development defaults.
